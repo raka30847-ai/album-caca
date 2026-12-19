@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Album Caca ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse, #303030, #080808 80%);
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 25px 0;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    color: #d8b98d;
+    letter-spacing: 5px;
+    font-size: 25px;
+}
+
+.heading p {
+    color: #888;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.book {
+    position: relative;
+    width: min(90vw, 760px);
+    height: min(60vw, 450px);
+    min-height: 300px;
+    perspective: 2200px;
+    transform-style: preserve-3d;
+}
+
+.spread {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #111;
+    box-shadow: 0 20px 50px #000;
+}
+
+.page {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    background: radial-gradient(ellipse at center, #242424, #101010);
+    border: 1px solid #37312b;
+}
+
+.left {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 28px;
+}
+
+.left::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 12px;
+    background: linear-gradient(to left, #0009, transparent);
+}
+
+.lyric-content {
+    color: #e6d3b8;
+    font-size: clamp(14px, 2vw, 21px);
+    line-height: 2;
+    font-style: italic;
+    text-shadow: 0 2px 8px #000;
+}
+
+.heart {
+    color: #c49a76;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.right::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 12px;
+    background: linear-gradient(to right, #0009, transparent);
+    z-index: 2;
+}
+
+.photo-frame {
+    width: 85%;
+    height: 80%;
+    padding: 10px;
+    background: #e9e2d6;
+    box-shadow: 0 10px 25px #000;
+    transform: rotate(-2deg);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #222;
+}
+
+/* ANIMASI BALIK HALAMAN */
+
+.turn-sheet {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    z-index: 4;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    display: none;
+}
+
+.turn-sheet.active {
+    display: block;
+    animation: pageForward 1.1s cubic-bezier(.55,.05,.25,1) forwards;
+}
+
+.turn-sheet.backward {
+    display: block;
+    animation: pageBackward 1.1s cubic-bezier(.55,.05,.25,1) forwards;
+}
+
+@keyframes pageForward {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(-180deg);
+    }
+}
+
+@keyframes pageBackward {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(180deg);
+    }
+}
+
+.face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 1px solid #494039;
+    background: #181818;
+}
+
+.face.front {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+.face.back {
+    transform: rotateY(180deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 22px;
+}
+
+/* SAMPUL */
+
+.cover {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.8s cubic-bezier(.65,0,.2,1);
+    cursor: pointer;
+}
+
+.cover.opened {
+    transform: rotateY(-155deg);
+    pointer-events: none;
+}
+
+.cover-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #29231e, #090909 70%);
+    border: 3px solid #98754d;
+    border-radius: 7px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: inset 0 0 40px #000;
+}
+
+.cover-front h2 {
+    color: #d9bc92;
+    letter-spacing: 6px;
+    font-size: clamp(20px, 4vw, 36px);
+}
+
+.cover-front p {
+    color: #a58a6a;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.cover-decoration {
+    border: 1px solid #9a7952;
+    padding: 28px;
+    width: 75%;
+}
+
+.open-text {
+    margin-top: 35px;
+    font-size: 12px;
+    color: #c9a77d;
+    letter-spacing: 2px;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .4;
+    }
+}
+
+.cover-back {
+    position: absolute;
+    inset: 0;
+    background: #17130f;
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+}
+
+/* TOMBOL */
+
+.controls {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    align-items: center;
+}
+
+button {
+    padding: 12px 22px;
+    border: 1px solid #9c7951;
+    border-radius: 3px;
+    background: #201b16;
+    color: #dfc29b;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    transition: .3s;
+}
+
+button:hover {
+    background: #8c6b48;
+    color: white;
+}
+
+button:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+#pageNumber {
+    color: #999;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+@media(max-width: 500px) {
+    .book {
+        height: 300px;
+    }
+
+    .left, .right {
+        padding: 10px;
+    }
+
+    .photo-frame {
+        width: 95%;
+        height: 70%;
+        padding: 6px;
+    }
+
+    .controls {
+        gap: 5px;
+    }
+
+    button {
+        padding: 10px;
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heading">
+    <h1>ALBUM CACA</h1>
+    <p>A LITTLE BOOK ABOUT YOU ♡</p>
+</div>
+
+<div class="book">
+
+    <div class="spread">
+
+        <div class="page left">
+            <div class="lyric-content" id="lyric"></div>
+        </div>
+
+        <div class="page right">
+            <div class="photo-frame">
+                <img id="photo" src="images/foto1.jpeg" alt="Foto Caca">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="turn-sheet" id="turnSheet">
+
+        <div class="face front">
+            <div class="photo-frame">
+                <img id="turnPhoto" src="images/foto1.jpeg" alt="Foto Caca">
+            </div>
+        </div>
+
+        <div class="face back">
+            <div class="lyric-content" id="turnLyric"></div>
+        </div>
+
+    </div>
+
+    <div class="cover" id="cover" onclick="openBook()">
+
+        <div class="cover-front">
+            <div class="cover-decoration">
+                <h2>ALBUM CACA</h2>
+                <p>THE BEAUTY OF YOU</p>
+                <p>♡ 2026 ♡</p>
+            </div>
+
+            <div class="open-text">
+                CLICK TO OPEN THE BOOK
+            </div>
+        </div>
+
+        <div class="cover-back"></div>
+
+    </div>
+
+</div>
+
+<div class="controls">
+
+    <button id="prev" onclick="turnPage(-1)" disabled>
+        ❮ PREVIOUS
+    </button>
+
+    <button id="next" onclick="turnPage(1)" disabled>
+        NEXT ❯
+    </button>
+
+</div>
+
+<div id="pageNumber">COVER</div>
+
+<script>
+
+const memories = [
+    {
+        photo: "images/foto1.jpeg",
+        lyric: "Katakan cinta"
+    },
+    {
+        photo: "images/foto2.jpeg",
+        lyric: "Hati ini meminta"
+    },
+    {
+        photo: "images/foto3.jpeg",
+        lyric: "Kau lebih dari teman berbagi"
+    },
+    {
+        photo: "images/foto4.jpeg",
+        lyric: "Jadi kekasihku saja"
+    },
+    {
+        photo: "images/foto5.jpeg",
+        lyric: "Cinta katakan cinta"
+    },
+    {
+        photo: "images/foto6.jpeg",
+        lyric: "Hati ini meminta"
+    },
+    {
+        photo: "images/foto7.jpeg",
+        lyric: "Kau lebih dari teman berbagi"
+    }
+];
+
+let current = 0;
+let opened = false;
+let turning = false;
+
+const lyric = document.getElementById("lyric");
+const photo = document.getElementById("photo");
+const sheet = document.getElementById("turnSheet");
+
+function lyricHTML(text) {
+    return '<div class="heart">♡</div>' + text;
+}
+
+function showPage() {
+    lyric.innerHTML = lyricHTML(memories[current].lyric);
+    photo.src = memories[current].photo;
+
+    document.getElementById("pageNumber").textContent =
+        "SPREAD " + (current + 1) + " / " + memories.length;
+
+    document.getElementById("prev").disabled =
+        current === 0 || turning;
+
+    document.getElementById("next").disabled =
+        current === memories.length - 1 || turning;
+}
+
+function openBook() {
+    if (opened) return;
+
+    opened = true;
+    document.getElementById("cover").classList.add("opened");
+
+    setTimeout(() => {
+        showPage();
+        document.getElementById("prev").disabled = true;
+        document.getElementById("next").disabled = false;
+    }, 900);
+}
+
+function turnPage(direction) {
+    if (!opened || turning) return;
+
+    const next = current + direction;
+
+    if (next < 0 || next >= memories.length) return;
+
+    turning = true;
+
+    document.getElementById("prev").disabled = true;
+    document.getElementById("next").disabled = true;
+
+    document.getElementById("turnPhoto").src =
+        memories[current].photo;
+
+    document.getElementById("turnLyric").innerHTML =
+        lyricHTML(memories[next].lyric);
+
+    sheet.classList.remove("active", "backward");
+    void sheet.offsetWidth;
+    sheet.style.display = "block";
+
+    if (direction === 1) {
+        sheet.classList.add("active");
+    } else {
+        sheet.classList.add("backward");
+    }
+
+    setTimeout(() => {
+        current = next;
+        showPage();
+
+        sheet.classList.remove("active", "backward");
+        sheet.style.display = "none";
+
+        turning = false;
+
+        document.getElementById("prev").disabled =
+            current === 0;
+
+        document.getElementById("next").disabled =
+            current === memories.length - 1;
+
+    }, 1150);
+}
+
+showPage();
+
+</script>
+
+</body>
+</html>
